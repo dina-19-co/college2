@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الرئيسية - كلية الدراسات الإنسانية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <style>
+          .back-to-top {
+    position: fixed; /* يجعل الزر ثابتًا في مكانه */
+    bottom: 20px; /* المسافة من أسفل الشاشة */
+    right: 20px; /* المسافة من يمين الشاشة */
+    background-color: #007bff; /* لون الخلفية: أزرق */
+    color: #fff; /* لون الأيقونة: أبيض */
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* شكل دائري */
+    text-align: center;
+    line-height: 40px; /* لمحاذاة الأيقونة في المنتصف */
+    font-size: 20px;
+    text-decoration: none;
+    display: none; /* إخفاء الزر بشكل افتراضي */
+    transition: background-color 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    z-index: 9999; /* لضمان ظهور الزر فوق العناصر الأخرى */
+  }
+
+  /* لون الزر عند تمرير الماوس فوقه */
+  .back-to-top:hover {
+    background-color: #0056b3; /* لون أزرق أغمق عند التفاعل */
+  }
+
+  /* كلاس لإظهار الزر */
+  .back-to-top.show {
+    display: block;
+  }
+        :root {
+            --primary-color: #2c7be5;
+            --primary-light: #e8f2ff;
+            --secondary-color: #6c757d;
+            --success-color: #00d97e;
+            --danger-color: #e63757;
+            --warning-color: #f6c343;
+            --info-color: #39afd1;
+            --light-color: #f9fafd;
+            --dark-color: #344050;
+            --background-color: #f5f7fb;
+            --card-bg-color: #ffffff;
+            --text-color: #344050;
+            --border-color: #e3ebf6;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Almarai', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        /* ---------- Header ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            color: #fff;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #0a1623 0%, #143052 100%);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        header .logo img {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        header .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        /* ---------- Nav Links ---------- */
+        header nav ul.nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            gap: 5px;
+        }
+
+        header nav ul.nav-links li {
+            position: relative;
+        }
+
+        header nav ul.nav-links li a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: block;
+        }
+
+        header nav ul.nav-links li a:hover {
+            color: #ffc107;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Dropdown Menu ---------- */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-family: 'Almarai', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .dropdown-btn:hover {
+            color: #ffc107;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: rgba(13, 27, 42, 0.98);
+            min-width: 220px;
+            border-radius: var(--border-radius);
+            padding: 10px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: var(--box-shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .dropdown:hover .dropdown-menu,
+        .dropdown:focus-within .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .dropdown-menu a:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding-right: 25px;
+        }
+
+        .log {
+            color: #fff;
+            background: none;
+            border: none;
+            font-family: 'Almarai', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .log:hover {
+            color: #ffc107;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .login {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            order: 3;
+        }
+
+        /* Hamburger button */
+        .hamburger {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            padding: 0;
+            z-index: 1000;
+        }
+
+        .hamburger .bar {
+            width: 30px;
+            height: 3px;
+            background-color: white;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active .bar:n极-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active .bar:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+
+        .hamburger.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* Logout button */
+        .logout-btn {
+            background-color: var(--danger-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'Almarai', sans-serif;
+            transition: var(--transition);
+            display: none;
+        }
+
+        .logout-btn:hover {
+            background-color: #d62a49;
+            transform: translateY(-2px);
+        }
+
+        /* ---------- Improved Slider ---------- */
+        .slideshow-container {
+            max-width: 1200px;
+            width: 95%;
+            margin: 30px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            aspect-ratio: 16/9; /* Maintain aspect ratio */
+        }
+
+        .slideshow-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--background-color);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .slide.active img {
+            transform: scale(1.05);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.3);
+            z-index: 2;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(to left, var(--primary-color), var(--info-color));
+            transition: width 0.1s linear;
+        }
+
+        /* Navigation Buttons */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        /* Navigation Dots */
+        .dots-container {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--info-color));
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: var(--card-bg-color);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .feature-card.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--info-color));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-color);
+            font-size: 2rem;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--primary-color);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--secondary-color);
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a68d9 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .stat-item {
+            padding: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .stat-item.animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: linear-gradient(135deg, #0a1623 0%, #143052 100%);
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: #ffc107;
+            gap: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Card Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin: 30px auto;
+            transition: transform var(--transition);
+            max-width: 1000px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+
+        .card-body {
+            font-size: 1rem;
+        }
+
+        .short-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .read-more-btn {
+            display: block;
+            margin-top: 15px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .read-more-btn:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .slideshow-container {
+                width: 90%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .slideshow-container {
+                aspect-ratio: 16/9;
+            }
+            
+            .prev, .next {
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-wrap: wrap;
+            }
+
+            .hamburger {
+                display: flex;
+                order: 2;
+            }
+
+            .login {
+                order: 1;
+            }
+
+            header nav ul.nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: rgba(13, 27, 42, 0.98);
+                position: absolute;
+                top: 74px;
+                left: 0;
+                padding: 20px;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+                box-shadow: var(--box-shadow);
+            }
+
+            header nav ul.nav-links.show {
+                display: flex;
+                animation: slideDown 0.4s ease forwards;
+            }
+
+            @keyframes slideDown {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                display: none;
+                background-color: rgba(0, 0, 0, 0.2);
+                box-shadow: none;
+                margin: 10px 0;
+                width: 100%;
+            }
+
+            .dropdown-menu.show {
+                display: block;
+            }
+
+            .slideshow-container {
+                aspect-ratio: 4/3;
+            }
+
+            .prev, .next {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .slideshow-container {
+                aspect-ratio: 3/4;
+                width: 95%;
+                margin: 20px auto;
+            }
+            
+            .prev, .next {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .prev {
+                left: 10px;
+            }
+            
+            .next {
+                right: 10px;
+            }
+            
+            .dots-container {
+                bottom: 15px;
+            }
+            
+            .dot {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .card {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .card-header {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .container {
+                padding: 10px 15px;
+            }
+
+            header .logo img {
+                height: 40px;
+            }
+
+            .log, .dropdown-btn {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+
+            .slideshow-container {
+                aspect-ratio: 2/3;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) {
+            .prev, .next {
+                background-color: rgba(0, 0, 0, 0.7);
+            }
+            
+            .feature-card:hover {
+                transform: none;
+            }
+            
+            .feature-card:hover .feature-icon {
+                transform: none;
+                background: var(--primary-light);
+                color: var(--primary-color);
+            }
+        }
+        
+        /* إضافة أنماط للتحكم في ظهور الصور */
+        .slide:first-child {
+            background-color: var(--background-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide:first-child::before {
+            content: "جاري تحميل الصور...";
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: absolute;
+            z-index: 0;
+        }
+        
+        .slide img {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .slide img.loaded {
+            opacity: 1;
+        }
+        
+        .slide.error {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="main.html" aria-label="الصفحة الرئيسية">
+                    <img src="icon.png" alt="شعار الكلية">
+                </a>
+            </div>
+            <a href="#" id="back-to-top" class="back-to-top">
+  <i class="fas fa-arrow-up"></i>
+</a>
+
+            <nav aria-label="القائمة الرئيسية">
+                <ul class="nav-links">
+                    <li><a href="dr.html">هيئة التدريس</a></li>
+                    <li class="dropdown">
+                        <button class="dropdown-btn" aria-expanded="false" aria-controls="dropdown-menu">عن الكلية <i class="fas fa-chevron-down"></i></button>
+                        <ul class="dropdown-menu" id="dropdown-menu">
+                            <li><a href="quality.html">ضمان الجودة</a></li>
+                            <li><a href="graduates.html">الخريجين</a></li>
+                            <li><a href="youth.html">رعاية الشباب</a></li>
+                            <li><a href="youth-seminars.html">ندوات رعاية الشباب</a></li>
+                            <li><a href="college-seminars.html">ندوات الكلية</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                    <li><a href="news.html">الأخبار والاعلانات</a></li>
+                    <li id="control-link-li" style="display:none;"><a href="control.html">الكنترول</a></li>
+                    <li id="admin-link-li" style="display:none;"><a href="admin.html">الاداره</a></li>
+                </ul>
+                <button id="logoutBtn" style="position: absolute; top: 10px; right: 10px; padding: 10px; background: #ff4444; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    تسجيل الخروج
+                </button>
+
+                <button class="hamburger" aria-label="قائمة الهاتف">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </nav>
+
+            <nav class="login">
+                <a href="auth.html" class="log" id="loginBtn">تسجيل / دخول</a>
+                <button class="logout-btn" id="logoutBtn" style="display:none;">خروج</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="slideshow-container">
+        <div class="slideshow-wrapper">
+            <div class="slide active"><img src="img2.jpg" alt="صورة 2" loading="eager" class="preload-image"></div>
+            <div class="slide"><img src="img1.jpg" alt="صورة 1" loading="lazy"></div>
+            <div class="slide"><img src="image1.jpeg" alt="صورة 3" loading="lazy"></div>
+            <div class="slide"><img src="img5.jpg" alt="صورة 5" loading="lazy"></div>
+            <div class="slide"><img src="img3.jpg" alt="صورة 4" loading="lazy"></div>
+            <div class="slide"><img src="img8.jpg" alt="صورة 8" loading="lazy"></div>
+            <div class="slide"><img src="img10.jpg" alt="صورة 9" loading="lazy"></div>
+            <div class="slide"><img src="img9.jpg" alt="صورة 10" loading="lazy"></div>
+            <div class="slide"><img src="img19.png" alt="صورة 11" loading="lazy"></div>
+            <div class="slide"><img src="img20.png" alt="صورة 12" loading="lazy"></div>
+            <div class="slide"><img src="img7.png" alt="صورة 6" loading="lazy"></div>
+            <div class="slide"><img src="img16.png" alt="صورة 14" loading="lazy"></div>
+            <div class="slide"><img src="img17.png" alt="صورة 15" loading="lazy"></div>
+            <div class="slide"><img src="img6.png" alt="صورة 15" loading="lazy"></div>
+        </div>
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <button class="prev" aria-label="الصورة السابقة">&#10094;</button>
+        <button class="next" aria-label="الصورة التالية">&#10095;</button>
+        <div class="dots-container"></div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                نبذة عن مجتمعنا
+            </div>
+            <div class="card-body">
+                <p class="short-text" id="brief-text">
+                    قسم علم الاجتماع في كلية الدراسات الإنسانية هو أكثر من مجرد مكان للدراسة، إنه مجتمع نابض بالحياة يجمع بين الطلاب والأساتذة على أساس من التفاعل والتفكير النقدي. نؤمن بأن فهم المجتمع يبدأ من داخلنا، ولذلك نسعى لتعزيز بيئة داعمة للتعلم والنمو الشخصي. هنا، يجد الطلاب فرصة للتعبير عن أفكارهم، والمشاركة في الأنشطة البحثية، والانخراط في حوارات بناءة حول قضايا مجتمعية معاصرة. نحن نعتبر أنفسنا عائلة أكاديمية تسعى إلى إعداد جيل جديد من الباحثين والمهنيين القادرين على تحليل الظواهر الاجتماعية المعقدة وتقديم حلول مبتكرة لها. من خلال المناهج المتطورة والأنشطة اللامنهجية، يكتسب طلابنا المهارات اللازمة للنجاح في مختلف المجالات المهنية، سواء في الأوساط الأكاديمية أو القطاع الحكومي أو المنظمات غير الربحية.
+                </p>
+                <a href="#" class="read-more-btn" id="toggle-btn">أكثر</a>
+            </div>
+        </div>
+
+        <section class="features">
+            <div class="section-title">
+                <h2>لماذا تختار قسم علم الاجتماع؟</h2>
+                <p>اكتشف المميزات والفرص التي نقدمها لطلابنا</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>هيئة تدريس متميزة</h3>
+                    <p>أساتذة متخصصون وحاصلون على أعلى الدرجات العلمية من جامعات عالمية مرموقة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>مناهج متطورة</h3>
+                    <p>مناهج دراسية حديثة تلبي متطلبات سوق العمل وتواكب التطورات العالمية في مجال علم الاجتماع</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>معامل متقدمة</h3>
+                    <p>معامل وأدوات بحثية متطورة تمكن الطلاب من إجراء البحوث والتجارب العلمية</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>شراكات دولية</h3>
+                    <p>شراكات مع جامعات ومؤسسات بحثية عالمية لتبادل الخبرات والبرامج الأكاديمية</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">7500+</span>
+                    <span class="stat-label">طالبة</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">37+</span>
+                    <span class="stat-label">أستاذ ودكتور ومساعد</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">برنامج أكاديمي</span>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>عن القسم</h3>
+                    <p>قسم علم الاجتماع بكلية الدراسات الإنسانية يهدف إلى إعداد كوادر متخصصة في مجال العلوم الاجتماعية قادرة على المساهمة في تنمية المجتمع.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1JPrwo31K4/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://chat.whatsapp.com/K25My2O5Jj228s80zSvC6q?mode=ems_copy_c"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="main.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                        <li><a href="dr.html"><i class="fas fa-chalkboard-teacher"></i> هيئة التدريس</a></li>
+                        <li><a href="news.html"><i class="fas fa-newspaper"></i> الأخبار</a></li>
+                        <li><a href="contact.html"><i class="fas fa-envelope"></i> تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>البرامج الأكاديمية</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> البكالوريوس</a></li>
+                        <li><a href="#"><i class="fas fa-mastercard"></i> الماجستير</a></li>
+                        <li><a href="#"><i class="fas fa-diploma"></i> الدكتوراه</a></li>
+                        <li><a href="#"><i class="fas fa-certificate"></i> الدبلومات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>معلومات التواصل</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> قسم الدراسات الإنسانية، محافظة الدقهلية، تفهنا الأشراف</p>
+                    <p><i class="fas fa-phone"></i> 01033258639</p>
+                    <p><i class="fas fa-envelope"></i> info@fictitiousmail.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جامعة الأزهر - كلية الدراسات الإنسانية - قسم علم الاجتماع - محافظة الدقهلية</p>
+                <p>©تصميم دينا محمد عبد المعبود 2025</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+          // تأكد من وضع هذا الكود في نهاية الصفحة بعد كود HTML للزر
+  const backToTopBtn = document.getElementById('back-to-top');
+
+  // إظهار وإخفاء الزر عند التمرير
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      backToTopBtn.classList.add('show');
+    } else {
+      backToTopBtn.classList.remove('show');
+    }
+  });
+
+  // العودة لأعلى الصفحة عند النقر على الزر
+  backToTopBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth' /* تأثير التمرير السلس */
+    });
+  });
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Improved Slider Section ---
+            const slides = document.querySelectorAll('.slide');
+            const dotsContainer = document.querySelector('.dots-container');
+            const prevBtn = document.querySelector('.prev');
+            const nextBtn = document.querySelector('.next');
+            const progressBar = document.querySelector('.progress');
+            let currentSlide = 0;
+            let slideInterval;
+            let progressInterval;
+            let isPaused = false;
+            
+            function checkImageLoad() {
+                const images = document.querySelectorAll('.slide img');
+                images.forEach(img => {
+                    if (img.complete && img.naturalHeight !== 0) {
+                        img.classList.add('loaded');
+                    } else {
+                        img.addEventListener('load', function() {
+                            this.classList.add('loaded');
+                        });
+                        
+                        img.addEventListener('error', function() {
+                            console.error(`فشل تحميل الصورة: ${this.src}`);
+                            this.parentElement.classList.add('error');
+                        });
+                    }
+                });
+            }
+            
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    goToSlide(i);
+                    resetSlideshow();
+                });
+                dotsContainer.appendChild(dot);
+            });
+            
+            const dots = document.querySelectorAll('.dot');
+            
+            function goToSlide(n) {
+                slides[currentSlide].classList.remove('active');
+                dots[currentSlide].classList.remove('active');
+                
+                currentSlide = (n + slides.length) % slides.length;
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+                
+                resetProgressBar();
+            }
+            
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+            
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+            
+            function resetProgressBar() {
+                clearInterval(progressInterval);
+                progressBar.style.transition = 'none';
+                progressBar.style.width = '0%';
+                
+                setTimeout(() => {
+                    progressBar.style.transition = 'width 5s linear';
+                    progressBar.style.width = '100%';
+                    
+                    clearInterval(progressInterval);
+                    progressInterval = setInterval(() => {
+                        if (!isPaused) {
+                            progressBar.style.width = '100%';
+                        }
+                    }, 5000);
+                }, 50);
+            }
+            
+            function resetSlideshow() {
+                clearInterval(slideInterval);
+                startSlideshow();
+            }
+            
+            function startSlideshow() {
+                slideInterval = setInterval(() => {
+                    if (!isPaused) {
+                        nextSlide();
+                    }
+                }, 5000);
+                resetProgressBar();
+            }
+            
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetSlideshow();
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetSlideshow();
+            });
+            
+            const slideshow = document.querySelector('.slideshow-container');
+            
+            slideshow.addEventListener('mouseenter', () => {
+                isPaused = true;
+                progressBar.style.animationPlayState = 'paused';
+            });
+            
+            slideshow.addEventListener('mouseleave', () => {
+                isPaused = false;
+                progressBar.style.animationPlayState = 'running';
+            });
+            
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            slideshow.addEventListener('touchstart', e => {
+                touchStartX = e.changedTouches[0].screenX;
+                isPaused = true;
+            }, {passive: true});
+            
+            slideshow.addEventListener('touchend', e => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+                setTimeout(() => { isPaused = false; }, 1000);
+            }, {passive: true});
+            
+            function handleSwipe() {
+                const minSwipeDistance = 50;
+                
+                if (touchStartX - touchEndX > minSwipeDistance) {
+                    nextSlide();
+                    resetSlideshow();
+                } 
+                
+                if (touchEndX - touchStartX > minSwipeDistance) {
+                    prevSlide();
+                    resetSlideshow();
+                }
+            }
+
+            checkImageLoad();
+            
+            setTimeout(() => {
+                const firstSlide = document.querySelector('.slide:first-child');
+                if (firstSlide) {
+                    firstSlide.querySelector('img').classList.add('loaded');
+                    firstSlide.querySelector('::before')?.remove();
+                }
+                startSlideshow();
+            }, 1000);
+
+            // --- Mobile Menu and Dropdown Logic ---
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const dropdownBtn = document.querySelector('.dropdown-btn');
+            const dropdownMenu = document.querySelector('.dropdown-menu');
+
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('show');
+            });
+            
+            dropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('show');
+                dropdownBtn.setAttribute('aria-expanded', dropdownMenu.classList.contains('show'));
+            });
+            
+            document.addEventListener('click', (e) => {
+                if (!dropdownBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    dropdownMenu.classList.remove('show');
+                    dropdownBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // --- Animate on Scroll ---
+            const animateElements = document.querySelectorAll('.feature-card, .stat-item');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animateElements.forEach(element => {
+                observer.observe(element);
+            });
+
+       // --- Fictitious Login/Logout Logic ---
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const adminLinkLi = document.getElementById('admin-link-li'); 
+const controlLinkLi = document.getElementById('control-link-li'); 
+
+
+   function checkLoginStatus() {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    const isAdmin = localStorage.getItem('isAdmin') === 'true';
+
+    // إظهار وإخفاء أزرار تسجيل الدخول/الخروج
+    const loginBtn = document.getElementById('loginBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    
+    if (isLoggedIn) {
+        if (loginBtn) loginBtn.style.display = 'none';
+        if (logoutBtn) logoutBtn.style.display = 'inline-block';
+    } else {
+        if (loginBtn) loginBtn.style.display = 'inline-block';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+    }
+
+    // إظهار وإخفاء رابط الإدارة والكنترول
+    const adminLinkLi = document.getElementById('admin-link-li');
+    const controlLinkLi = document.getElementById('control-link-li');
+
+    // رابط الكنترول يظهر لأي مستخدم مسجل دخول
+    if (controlLinkLi) {
+        if (isLoggedIn) {
+            controlLinkLi.style.display = 'block';
+        } else {
+            controlLinkLi.style.display = 'none';
+        }
+    }
+
+    // رابط الإدارة يظهر للأدمن فقط
+    if (adminLinkLi) {
+        if (isAdmin) {
+            adminLinkLi.style.display = 'block';
+        } else {
+            adminLinkLi.style.display = 'none';
+        }
+    }
+}
+            
+            // Read more/less functionality
+            document.getElementById('toggle-btn').addEventListener('click', function(event) {
+                event.preventDefault();
+                var briefText = document.getElementById('brief-text');
+                var btn = document.getElementById('toggle-btn');
+                if (briefText.classList.contains('short-text')) {
+                    briefText.classList.remove('short-text');
+                    btn.textContent = 'أقل';
+                } else {
+                    briefText.classList.add('short-text');
+                    btn.textContent = 'أكثر';
+                }
+            });
+
+            // Initial check on page load
+            checkLoginStatus();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (typeof firebase !== 'undefined') {
+                firebase.auth().signOut().then(() => {
+                    window.location.href = 'auth.html';
+                }).catch((error) => {
+                    console.error('خطأ في تسجيل الخروج:', error);
+                });
+            } else {
+                localStorage.setItem('isLoggedIn', 'false');
+                localStorage.setItem('isAdmin', 'false');
+                window.location.href = 'auth.html';
+            }
+        });
+    </script>
+    <script src="auth-check.js"></script>
+</body>
+</html>

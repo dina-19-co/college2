@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>د. حنان أمين إسماعيل | سيرة ذاتية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0d47a1; /* أزرق داكن */
+            --secondary-color: #e3f2fd; /* أزرق فاتح */
+            --text-color: #212121;
+            --sub-text-color: #757575;
+            --section-title-color: #1a237e; /* أزرق أغمق للعناوين */
+            --border-color: #e0e0e0;
+            --highlight-color: #007bff; /* لون التمييز */
+            --modal-bg: rgba(0, 0, 0, 0.7);
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            text-align: right;
+            overflow-x: hidden;
+        }
+
+        /* --- الهيدر (شريط التنقل) --- */
+        .main-header {
+            background-color: #fff;
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 1em;
+            font-weight: 600;
+            transition: color 0.3s, transform 0.3s;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--section-title-color);
+            transform: scale(1.05);
+        }
+
+        /* --- الحركات --- */
+        @keyframes fadeInSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animated {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .animated.visible {
+            animation: fadeInSlideUp 0.8s ease-out forwards;
+        }
+
+        /* --- الحاوية الرئيسية --- */
+        .cv-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 40px;
+        }
+        
+        /* --- قسم المعلومات الشخصية --- */
+        .header-profile {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 30px;
+        }
+        .header-profile h1 {
+            font-size: 2.8em;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 0;
+        }
+        .header-profile h2 {
+            font-size: 1.4em;
+            color: var(--section-title-color);
+            font-weight: 500;
+            margin: 5px 0 10px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 1em;
+            color: var(--sub-text-color);
+        }
+        .contact-info span {
+            display: flex;
+            align-items: center;
+        }
+        .contact-info i {
+            margin-left: 8px;
+            color: var(--primary-color);
+        }
+        .contact-info a {
+            color: var(--sub-text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-info a:hover {
+            color: var(--highlight-color);
+        }
+        
+        /* --- أقسام السيرة الذاتية --- */
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 1.8em;
+            color: var(--section-title-color);
+            font-weight: 700;
+            border-right: 4px solid var(--primary-color);
+            padding-right: 15px;
+            margin-bottom: 20px;
+        }
+        
+        /* --- القوائم والعناصر --- */
+        .cv-item {
+            margin-bottom: 25px;
+            border-right: 2px solid var(--border-color);
+            padding-right: 15px;
+            transition: border-color 0.3s ease;
+        }
+        .cv-item:hover {
+            border-color: var(--highlight-color);
+        }
+        .cv-item h3, .cv-item h4 {
+            font-size: 1.2em;
+            color: var(--text-color);
+            font-weight: 600;
+            margin: 0 0 5px;
+        }
+        .cv-item p {
+            margin: 0;
+            color: var(--sub-text-color);
+        }
+        .cv-item span {
+            font-style: italic;
+            font-size: 0.9em;
+            color: var(--sub-text-color);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeInSlideUp 0.5s ease-out;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeInSlideUp 0.6s ease-out;
+            text-align: right;
+        }
+        .close-btn {
+            color: var(--sub-text-color);
+            font-size: 30px;
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-btn:hover {
+            color: var(--primary-color);
+        }
+        .show-more-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            font-size: 1em;
+        }
+        .show-more-btn:hover {
+            background-color: var(--section-title-color);
+            transform: translateY(-2px);
+        }
+        .modal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .modal-table th, .modal-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: right;
+            vertical-align: top;
+        }
+        .modal-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        /* تصميم الاستجابة للهواتف */
+        @media (max-width: 768px) {
+            body { font-size: 14px; }
+            .cv-container { padding: 20px; margin: 20px auto; }
+            .header-profile h1 { font-size: 2em; }
+            .header-profile h2 { font-size: 1.2em; }
+            .contact-info { flex-direction: column; gap: 10px; }
+            .nav-link { font-size: 0.9em; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <nav class="nav-links">
+        <a href="main.html" class="nav-link">الرئيسية</a>
+        <a href="dr.html" class="nav-link">أعضاء هيئة التدريس</a>
+        <a href="call.html" class="nav-link">استفسار</a>
+    </nav>
+</header>
+
+<div class="cv-container">
+    <div class="header-profile animated" style="--animation-delay: 0.2s;">
+        <h1>د. حنان أمين إسماعيل</h1>
+        <h2>أستاذ مساعد - علم اجتماع تنمية</h2>
+        <div class="contact-info">
+            <span><i class="fas fa-envelope"></i> <a href="mailto:hananamin71@hotmail.com">hananamin71@hotmail.com</a></span>
+            <span><i class="fas fa-phone"></i> ٠١٠٦٦٦٦٣٢٩٠</span>
+            <span><i class="fas fa-location-dot"></i> الشيخ زايد - الحي التاسع - المجاورة الأولى فيلا ٢</span>
+        </div>
+    </div>
+    
+    <div class="section animated" style="--animation-delay: 0.4s;">
+        <h3 class="section-title">البيانات الأكاديمية</h3>
+        <div class="cv-item">
+            <h4>القسم الأكاديمي</h4>
+            <p>علم الاجتماع</p>
+        </div>
+        <div class="cv-item">
+            <h4>الدرجة العلمية</h4>
+            <p>أستاذ مساعد</p>
+        </div>
+        <div class="cv-item">
+            <h4>التخصص الأكاديمي</h4>
+            <p>علم اجتماع تنمية</p>
+        </div>
+        <div class="cv-item">
+            <h4>سنوات الخبرة الأكاديمية</h4>
+            <p>٣٠ سنة</p>
+        </div>
+    </div>
+
+    <div class="section animated" style="--animation-delay: 0.6s;">
+        <h3 class="section-title">الدرجات العلمية الأساسية</h3>
+        <div class="cv-item">
+            <h4>الإجازة العالية (ليسانس) - اجتماع</h4>
+            <p>الجامعة التي حصل منها على الدرجة: الأزهر</p>
+            <span>سنة الحصول على الدرجة: ١٩٩٤ - التقدير: جيد</span>
+        </div>
+        <div class="cv-item">
+            <h4>ماجستير - اجتماع تنمية</h4>
+            <p>الجامعة التي حصل منها على الدرجة: الأزهر</p>
+            <span>سنة الحصول على الدرجة: ٢٠٠٤ - التقدير: ممتاز</span>
+            <p style="margin-top: 5px;">عنوان الرسالة: الصندوق الاجتماعي للتنمية ودوره في مواجهة مشكلات الشباب</p>
+        </div>
+        <div class="cv-item">
+            <h4>دكتوراه - اجتماع تنمية</h4>
+            <p>الجامعة التي حصل منها على الدرجة: الأزهر</p>
+            <span>سنة الحصول على الدرجة: ٢٠١٥ - التقدير: مرتبة الشرف الأولى</span>
+            <p style="margin-top: 5px;">عنوان الرسالة: التنمية الاجتماعية للمجتمعات المحلية دراسة مقارنة لتجارب الصندوق الاجتماعي للتنمية</p>
+        </div>
+    </div>
+    
+    <div class="section animated" style="--animation-delay: 0.8s;">
+        <h3 class="section-title">الخبرات العلمية</h3>
+        <div class="cv-item">
+            <h4>معيدة</h4>
+            <p>مكان الخدمة: كلية الدراسات الإنسانية بنات تفهنا الأشراف</p>
+            <span>الفترة الزمنية: من ٢٠١١ حتى ٢٠١٥</span>
+        </div>
+        <div class="cv-item">
+            <h4>مدرس مساعد</h4>
+            <p>مكان الخدمة: كلية الدراسات الإنسانية بنات تفهنا الأشراف</p>
+            <span>الفترة الزمنية: من ٢٠١٥ حتى ٢٠٢٢</span>
+        </div>
+        <div class="cv-item">
+            <h4>مدرس</h4>
+            <p>مكان الخدمة: كلية الدراسات الإنسانية بنات تفهنا الأشراف</p>
+            <span>الفترة الزمنية: من ٢٠٢٢ حتى تاريخه</span>
+        </div>
+        <div class="cv-item">
+            <h4>أستاذ مساعد</h4>
+            <p>مكان الخدمة: كلية الدراسات الإنسانية بنات تفهنا الأشراف</p>
+            <span>الفترة الزمنية: من ٢٠٢٣ حتى الآن</span>
+        </div>
+    </div>
+
+    <div class="section animated" style="--animation-delay: 1s;">
+        <h3 class="section-title">الإنجازات العلمية (كتب - أبحاث - مقالات - أوراق عمل)</h3>
+        <button class="show-more-btn" id="toggle-achievements-btn">عرض المزيد</button>
+    </div>
+
+    <div class="section animated" style="--animation-delay: 1.2s;">
+        <h3 class="section-title">المشاركات العلمية والعملية (المؤتمرات والندوات)</h3>
+        <button class="show-more-btn" id="toggle-participations-btn">عرض المزيد</button>
+    </div>
+
+    <div class="section animated" style="--animation-delay: 1.4s;">
+        <h3 class="section-title">الدورات والأنشطة التدريبية</h3>
+        <button class="show-more-btn" id="toggle-courses-btn">عرض المزيد</button>
+    </div>
+    
+    <div class="section animated" style="--animation-delay: 1.6s;">
+        <h3 class="section-title">مناقشة/إشراف على الرسائل العلمية (ماجستير - دكتوراه)</h3>
+        <button class="show-more-btn" id="toggle-supervision-btn">عرض المزيد</button>
+    </div>
+
+    <div class="section animated" style="--animation-delay: 1.8s;">
+        <h3 class="section-title">الأنشطة المجتمعية والثقافية والتطوعية العامة</h3>
+        <button class="show-more-btn" id="toggle-community-btn">عرض المزيد</button>
+    </div>
+</div>
+
+<div id="achievements-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-achievements-btn">&times;</span>
+        <h3 class="section-title">جميع الإنجازات العلمية</h3>
+        <table class="modal-table">
+            <thead>
+                <tr>
+                    <th>النوع</th>
+                    <th>العنوان</th>
+                    <th>الناشر</th>
+                    <th>تاريخ النشر</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>بحث</td>
+                    <td>هجرة العقول العلمية المصرية إلى الخارج والتنمية المستدامة</td>
+                    <td>المجلة المصرية للدراسات التجارية، حوليات كلية التجارة، جامعة المنصورة</td>
+                    <td>٢٠١٦</td>
+                </tr>
+                <tr>
+                    <td>بحث</td>
+                    <td>العوامل المؤثرة في مشاركة الناخب المصري في الانتخابات البرلمانية لعام ٢٠١٥ بمركز ميت غمر بمحافظة الدقهلية أنموذجاً</td>
+                    <td>مجلة شؤون اجتماعية الإمارات</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>بحث</td>
+                    <td>ملامح العنف ضد المرأة: عربياً وعالمياً استعراض لبعض الأدبيات البحثية في العلوم الاجتماعية</td>
+                    <td>مجلة بحوث الشرق الأوسط، جامعة عين شمس</td>
+                    <td>٢٠٢٠</td>
+                </tr>
+                <tr>
+                    <td>بحث</td>
+                    <td>المسؤولية الاجتماعية للشركات الخاصة في ظل جائحة كورونا بمصر – دراسة حالة لشركتي سيراميكا كليوباترا - والنسيجون الشرقيون</td>
+                    <td>مجلة شؤون اجتماعية الإمارات، الشارقة فصلية</td>
+                    <td>٢٠٢١</td>
+                </tr>
+                <tr>
+                    <td>بحث</td>
+                    <td>واقع انتهاكات حقوق عاملات خدمة المنازل في المجتمع المصري – رؤية سوسيولوجية</td>
+                    <td>مجلة الدراسات الإنسانية بنات، جامعة الأزهر</td>
+                    <td>٢٠٢١</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="participations-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-participations-btn">&times;</span>
+        <h3 class="section-title">جميع المشاركات العلمية والعملية</h3>
+        <table class="modal-table">
+            <thead>
+                <tr>
+                    <th>المجال</th>
+                    <th>العنوان</th>
+                    <th>نوع المشاركة</th>
+                    <th>مكان الانعقاد</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>مؤتمر</td>
+                    <td>الجامعة والتحول المجتمعي</td>
+                    <td>بحث</td>
+                    <td>شرم الشيخ</td>
+                    <td>٢٠١٦</td>
+                </tr>
+                <tr>
+                    <td>مؤتمر</td>
+                    <td>الإسلام والغرب</td>
+                    <td>حضور</td>
+                    <td>مركز المؤتمرات، جامعة الأزهر</td>
+                    <td>٢٠١٨</td>
+                </tr>
+                <tr>
+                    <td>مؤتمر</td>
+                    <td>اتحاد الجامعات الأفريقية</td>
+                    <td>حضور</td>
+                    <td>مركز المؤتمرات، جامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>ملتقى</td>
+                    <td>المشاركة المجتمعية والطريق إلى الاعتماد</td>
+                    <td>تنظيم وحضور</td>
+                    <td>كلية الدراسات الإنسانية بنات تفهنا الأشراف</td>
+                    <td>٢٠١٨</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="courses-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-courses-btn">&times;</span>
+        <h3 class="section-title">جميع الدورات والأنشطة التدريبية</h3>
+        <table class="modal-table">
+            <thead>
+                <tr>
+                    <th>المجال</th>
+                    <th>العنوان</th>
+                    <th>مكان الانعقاد</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>جودة</td>
+                    <td>إعداد الدراسة الذاتية لمؤسسات التعليم العالي</td>
+                    <td>مركز ضمان الجودة والتدريب بجامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>جودة</td>
+                    <td>مهارات العرض الفعال</td>
+                    <td>مركز ضمان الجودة والتدريب بجامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>جودة</td>
+                    <td>فنيات تصميم وإعداد البحوث</td>
+                    <td>مركز ضمان الجودة والتدريب بجامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>جودة</td>
+                    <td>نظم الامتحانات وتقويم الطلاب</td>
+                    <td>مركز ضمان الجودة والتدريب بجامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>جودة</td>
+                    <td>خرائط المنهج وتوصيف المقررات</td>
+                    <td>مركز ضمان الجودة والتدريب بجامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+                <tr>
+                    <td>دورة</td>
+                    <td>تصميم المناهج وإعداد دبلومة للاجئين الممولة من الاتحاد الأوروربي</td>
+                    <td>كلية العلوم ببن جامعة الأزهر</td>
+                    <td>٢٠١٩</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="supervision-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-supervision-btn">&times;</span>
+        <h3 class="section-title">جميع مشاركات الإشراف والمناقشة</h3>
+        <table class="modal-table">
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>نوع النشاط</th>
+                    <th>نوع الرسالة</th>
+                    <th>عنوان الرسالة</th>
+                    <th>اسم الكلية</th>
+                    <th>اسم الجامعة</th>
+                    <th>التاريخ</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>١</td>
+                    <td>إشراف</td>
+                    <td>دكتوراه</td>
+                    <td>القضايا المجتمعية كما تعكسها صحافة المواطن وعلاقتها بالوعي الاجتماعي - تحليل مضمون</td>
+                    <td>الدراسات الإنسانية بنات</td>
+                    <td>الأزهر</td>
+                    <td>تم التسجيل في ٢٠١٧ وأنجزت في ٢٠٢١</td>
+                </tr>
+                <tr>
+                    <td>٢</td>
+                    <td>إشراف</td>
+                    <td>ماجستير</td>
+                    <td>دور منظمات المجتمع المدني في تمكين المرأة سياسياً</td>
+                    <td>الدراسات الإنسانية بنات</td>
+                    <td>الأزهر</td>
+                    <td>تم التسجيل في ٢٠١٦ وأنجزت في ٢٠٢٢</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="community-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="close-community-btn">&times;</span>
+        <h3 class="section-title">جميع الأنشطة المجتمعية والثقافية والتطوعية العامة</h3>
+        <table class="modal-table">
+            <thead>
+                <tr>
+                    <th>م</th>
+                    <th>النشاط</th>
+                    <th>طبيعة النشاط</th>
+                    <th>الفترة الزمنية</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>١</td>
+                    <td>منسق مشروع محو الأمية وتعليم الكبار بكلية الدراسات الإنسانية بنات تفهنا الأشراف</td>
+                    <td>خدمي مجتمعي</td>
+                    <td>من ٢٠٢٠ حتى ٢٠٢٢</td>
+                </tr>
+                <tr>
+                    <td>٢</td>
+                    <td>التوعية البيئية في ظل التغيرات المناخية</td>
+                    <td>خدمي مجتمعي</td>
+                    <td>من ٢٠١٦ حتى ٢٠٢٢</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animated').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Modal for Scientific Achievements
+        const toggleAchievementsBtn = document.getElementById('toggle-achievements-btn');
+        const achievementsModal = document.getElementById('achievements-modal');
+        const closeAchievementsBtn = document.getElementById('close-achievements-btn');
+
+        if (toggleAchievementsBtn && achievementsModal && closeAchievementsBtn) {
+            toggleAchievementsBtn.addEventListener('click', () => {
+                achievementsModal.style.display = 'flex';
+            });
+            closeAchievementsBtn.addEventListener('click', () => {
+                achievementsModal.style.display = 'none';
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target === achievementsModal) {
+                    achievementsModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal for Scientific Participations
+        const toggleParticipationsBtn = document.getElementById('toggle-participations-btn');
+        const participationsModal = document.getElementById('participations-modal');
+        const closeParticipationsBtn = document.getElementById('close-participations-btn');
+
+        if (toggleParticipationsBtn && participationsModal && closeParticipationsBtn) {
+            toggleParticipationsBtn.addEventListener('click', () => {
+                participationsModal.style.display = 'flex';
+            });
+            closeParticipationsBtn.addEventListener('click', () => {
+                participationsModal.style.display = 'none';
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target === participationsModal) {
+                    participationsModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Modal for Courses
+        const toggleCoursesBtn = document.getElementById('toggle-courses-btn');
+        const coursesModal = document.getElementById('courses-modal');
+        const closeCoursesBtn = document.getElementById('close-courses-btn');
+
+        if (toggleCoursesBtn && coursesModal && closeCoursesBtn) {
+            toggleCoursesBtn.addEventListener('click', () => {
+                coursesModal.style.display = 'flex';
+            });
+            closeCoursesBtn.addEventListener('click', () => {
+                coursesModal.style.display = 'none';
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target === coursesModal) {
+                    coursesModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // Modal for Supervision
+        const toggleSupervisionBtn = document.getElementById('toggle-supervision-btn');
+        const supervisionModal = document.getElementById('supervision-modal');
+        const closeSupervisionBtn = document.getElementById('close-supervision-btn');
+
+        if (toggleSupervisionBtn && supervisionModal && closeSupervisionBtn) {
+            toggleSupervisionBtn.addEventListener('click', () => {
+                supervisionModal.style.display = 'flex';
+            });
+            closeSupervisionBtn.addEventListener('click', () => {
+                supervisionModal.style.display = 'none';
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target === supervisionModal) {
+                    supervisionModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal for Community Activities
+        const toggleCommunityBtn = document.getElementById('toggle-community-btn');
+        const communityModal = document.getElementById('community-modal');
+        const closeCommunityBtn = document.getElementById('close-community-btn');
+
+        if (toggleCommunityBtn && communityModal && closeCommunityBtn) {
+            toggleCommunityBtn.addEventListener('click', () => {
+                communityModal.style.display = 'flex';
+            });
+            closeCommunityBtn.addEventListener('click', () => {
+                communityModal.style.display = 'none';
+            });
+            window.addEventListener('click', (event) => {
+                if (event.target === communityModal) {
+                    communityModal.style.display = 'none';
+                }
+            });
+        }
+    });
+</script>
+<script src="auth-check.js"></script>
+
+</body>
+</html>
